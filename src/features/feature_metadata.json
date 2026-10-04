@@ -1,0 +1,60 @@
+{
+  "temporal": {
+    "hour": "Hour of day (0-23) extracted from date_time.",
+    "day_of_week": "Day of week (0=Mon .. 6=Sun).",
+    "day_of_month": "Calendar day of month (1-31).",
+    "month": "Calendar month (1-12).",
+    "quarter": "Calendar quarter (1-4).",
+    "is_weekend": "1 if Saturday/Sunday else 0.",
+    "is_month_start": "1 if first calendar day of month else 0.",
+    "is_month_end": "1 if last calendar day of month else 0."
+  },
+  "cyclical": {
+    "hour_sin": "sin(2*pi*hour/24)",
+    "hour_cos": "cos(2*pi*hour/24)",
+    "day_of_week_sin": "sin(2*pi*day_of_week/7)",
+    "day_of_week_cos": "cos(2*pi*day_of_week/7)",
+    "month_sin": "sin(2*pi*(month-1)/12)",
+    "month_cos": "cos(2*pi*(month-1)/12)"
+  },
+  "business_flags": {
+    "is_rush_hour": "1 if hour in [8,10) or [17,19) else 0.",
+    "is_morning": "1 if hour in [5,12) else 0.",
+    "is_evening": "1 if hour in [17,21) else 0.",
+    "is_business_hour": "1 if hour in [9,17) else 0."
+  },
+  "ratios_flow": {
+    "available_slots": "total_slots - occupied_slots",
+    "net_flow": "entry_count - exit_count",
+    "turnover_ratio": "(entry_count + exit_count) / total_slots (0 when total_slots == 0)",
+    "revenue_per_entry": "parking_fee_collected / (entry_count + 1)"
+  },
+  "lags": {
+    "lag_1h_occupancy": "occupancy_rate_percent shifted 1 hour(s) back, computed per parking_id after sorting by [parking_id, date_time].",
+    "lag_2h_occupancy": "occupancy_rate_percent shifted 2 hour(s) back, computed per parking_id after sorting by [parking_id, date_time].",
+    "lag_24h_occupancy": "occupancy_rate_percent shifted 24 hour(s) back, computed per parking_id after sorting by [parking_id, date_time].",
+    "lag_168h_occupancy": "occupancy_rate_percent shifted 168 hour(s) back, computed per parking_id after sorting by [parking_id, date_time]."
+  },
+  "rolling": {
+    "rolling_mean_3h": "3h rolling mean of shift(1) occupancy (leakage-safe).",
+    "rolling_std_3h": "3h rolling std of shift(1) occupancy (leakage-safe).",
+    "rolling_mean_24h": "24h rolling mean of shift(1) occupancy (leakage-safe).",
+    "rolling_max_24h": "24h rolling max of shift(1) occupancy (leakage-safe).",
+    "rolling_min_24h": "24h rolling min of shift(1) occupancy (leakage-safe).",
+    "rolling_range_24h": "rolling_max_24h - rolling_min_24h.",
+    "ema_6h": "Exponentially weighted mean (span=6) of shift(1) occupancy.",
+    "ema_24h": "Exponentially weighted mean (span=24) of shift(1) occupancy."
+  },
+  "config": {
+    "id_col": "parking_id",
+    "datetime_col": "date_time",
+    "target_col": "occupancy_rate_percent",
+    "lag_hours": [
+      1,
+      2,
+      24,
+      168
+    ],
+    "leakage_safeguard": "All lag/rolling/EMA features are computed on a per-parking_id series that is sorted by [parking_id, date_time] and shifted by 1 hour BEFORE any rolling statistic is applied, so no feature for row t can see the target value at row t."
+  }
+}
