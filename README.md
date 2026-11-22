@@ -109,3 +109,6 @@ The system trains regression models to forecast the exact occupancy rate percent
 * **SHAP Interpretability:** Features like `total_slots`, `lag_24h_occupancy`, and `rolling_std` represent the strongest predictors of parking demand.
 
 * Learning GitHub Pull Requests!
+* ## Future Improvements
+
+- Real-time parking availability integration.
