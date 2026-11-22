@@ -107,3 +107,5 @@ The system trains regression models to forecast the exact occupancy rate percent
 * **Time-Series Leakage Safeguard:** All lag features (`lag_1h`, `lag_2h`, etc.) and rolling statistics (`rolling_mean`, `ema`) are computed strictly per parking lot and shifted by 1 hour before window calculations are applied. This guarantees that future values never leak into training rows.
 * **Zone Rerouting Alignment:** Solved a dataset layout issue by mapping unique transaction rows to their corresponding spatial parking zones (`Mall`, `Hospital`, `Office`, etc.), enabling high-fidelity group-wise temporal calculations.
 * **SHAP Interpretability:** Features like `total_slots`, `lag_24h_occupancy`, and `rolling_std` represent the strongest predictors of parking demand.
+
+* Learning GitHub Pull Requests!
